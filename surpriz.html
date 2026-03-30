@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>💖 Sürpriz Sayfası 💖</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+    animation: bgAnim 10s infinite alternate;
+}
+
+@keyframes bgAnim {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+#container {
+    text-align: center;
+    animation: fadeIn 2s ease forwards;
+    opacity: 0;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    color: #e91e63;
+    font-size: 3em;
+    margin-bottom: 20px;
+    animation: pop 1s ease forwards;
+}
+
+#gif {
+    width: 300px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    opacity: 0;
+    transform: scale(0.5);
+    animation: gifAppear 1.5s 2s ease forwards;
+    cursor: pointer;
+}
+
+p {
+    font-size: 1.5em;
+    color: #fff;
+    margin-top: 20px;
+    opacity: 0;
+    animation: textAppear 1.5s 3.5s ease forwards;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    font-size: 1.3em;
+    border: none;
+    border-radius: 12px;
+    background-color: #e91e63;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    opacity: 0;
+    animation: buttonAppear 1.5s 5s ease forwards;
+}
+
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes gifAppear { to { opacity: 1; transform: scale(1); } }
+@keyframes textAppear { to { opacity: 1; } }
+@keyframes buttonAppear { to { opacity: 1; } }
+
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 999;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+<div id="container">
+    <h1>💖 Sana Sürprizim Var 💖</h1>
+    <img id="gif" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExbzB6bjl2OXhseDc1aDdqaXcxMmU0cGE2OXlybXg4OThrejEzYzk2eiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/EvYHHSntaIl5m/giphy.gif" alt="Sürpriz GIF">
+    <p>Her zaman seni çok seviyorum! 🥰</p>
+    <button id="surpriseBtn">Sürprizi Gör 🎉</button>
+</div>
+
+<audio id="sound" src="https://www.soundjay.com/buttons/sounds/button-3.mp3"></audio>
+
+<script>
+// GIF tıklayınca mesaj
+const gif = document.getElementById('gif');
+gif.addEventListener('click', () => {
+    alert("Sürpriz! Seni seviyorum ❤️");
+});
+
+// Konfeti efekti
+const button = document.getElementById('surpriseBtn');
+button.addEventListener('click', () => {
+    const sound = document.getElementById('sound');
+    sound.play();
+
+    for(let i=0;i<150;i++){
+        const c = document.createElement('div');
+        c.classList.add('confetti');
+        c.style.left = Math.random()*window.innerWidth+'px';
+        c.style.backgroundColor = `hsl(${Math.random()*360},100%,50%)`;
+        c.style.width = c.style.height = 5+Math.random()*10+'px';
+        c.style.animationDuration = 2+Math.random()*3+'s';
+        document.body.appendChild(c);
+        setTimeout(()=>c.remove(), 4000);
+    }
+});
+
+// Fareyi hareket ettirince konfeti yönünü değiştir
+document.addEventListener('mousemove', e => {
+    const confettis = document.querySelectorAll('.confetti');
+    confettis.forEach(c => {
+        c.style.left = e.clientX + (Math.random()*50-25) + 'px';
+    });
+});
+</script>
+</body>
+</html>
